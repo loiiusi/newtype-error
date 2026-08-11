@@ -141,14 +141,14 @@ impl ErrorAttr {
 
 fn tuple_lit_str(original: LitStr) -> syn::Result<(HashSet<u32>, LitStr)> {
     let s = original.value();
-    let mut incidies = vec![];
+    let mut indices = vec![];
     let mut members = HashSet::new();
     let mut chars = s.char_indices();
     while let Some((_, ch)) = chars.next() {
         if ch == '{'
             && let Some((start, '0'..='9')) = chars.next()
         {
-            incidies.push(start);
+            indices.push(start);
             let mut end = start;
             while let Some((index, '0'..='9')) = chars.next() {
                 end = index;
@@ -167,8 +167,8 @@ fn tuple_lit_str(original: LitStr) -> syn::Result<(HashSet<u32>, LitStr)> {
         };
     }
     let mut s = s;
-    s.reserve(incidies.len() * 5);
-    for (nth, index) in incidies.into_iter().enumerate() {
+    s.reserve(indices.len() * 5);
+    for (nth, index) in indices.into_iter().enumerate() {
         s.insert_str(index + nth * 5, "_arg_");
     }
     let lit = LitStr::new(&s, original.span());
