@@ -43,10 +43,10 @@ pub enum MyErrorRepr<T: std::fmt::Display>
 where
     T: std::fmt::Debug,
 {
-    #[error("another error: {}", self.0.kind())]
-    Io2(#[source] std::io::Error),
     #[error("io related error: {0}")]
     Io(#[from] std::io::Error),
+    #[error("another error: {}", self.0.kind())]
+    Io2(#[source] std::io::Error),
     #[error("fmt related error: {error}")]
     Fmt {
         #[from]
