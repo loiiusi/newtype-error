@@ -2,9 +2,18 @@
 name = "newtype-error"
 version = "0.1.0"
 edition = "2024"
+description = "A Derive macro for newtype error of enum."
+license = "MIT OR Apache-2.0"
+keywords = ["derive", "error"]
+categories = ["no-std", "rust-patterns"]
 
 [lib]
 proc-macro = true
 
 [dependencies]
-syn = "3.0.3"
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+syn = { version = "3.0.3", features = ["full", "visit-mut"] }
+
+[dev-dependencies]
+syn = { version = "3.0.3", features = ["extra-traits"] }
